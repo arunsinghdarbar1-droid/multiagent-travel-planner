@@ -1,0 +1,36 @@
+"""Deterministic planning agents. All amounts are sample INR estimates."""
+# Activity, interest, estimated admission per traveller.
+CITIES = {
+    "indore": [
+        ("Rajwada", "history", 100), ("Sarafa evening food walk", "food", 0),
+        ("Lal Bagh Palace", "history", 100), ("Regional Park", "nature", 100),
+        ("Chappan Dukan", "food", 0), ("Pipliyapala lake walk", "nature", 0),
+    ],
+    "jaipur": [
+        ("Amber Fort", "history", 250), ("Johari Bazaar", "food", 0),
+        ("Hawa Mahal", "history", 100), ("Jal Mahal viewpoint", "nature", 0),
+        ("Masala Chowk", "food", 50), ("Central Park", "nature", 0),
+    ],
+    "udaipur": [
+        ("City Palace", "history", 400), ("Fateh Sagar", "nature", 0),
+        ("Jagdish Temple", "history", 0), ("Sukhadia Circle", "food", 0),
+        ("Saheliyon Ki Bari", "nature", 100), ("Old city food walk", "food", 0),
+    ],
+}
+
+
+def budget_agent(days, people):
+    return {"rooms": 1400 * ((people + 1) // 2) * (days - 1),
+            "meals": 500 * people * days, "local travel": 300 * people * days}
+
+
+def route_agent(city, days, interest, allowance):
+    """Maximize preferred stops, then total stops, then minimize fees."""
+    from itertools import combinations
+    choices = CITIES[city]
+    feasible = (group for size in range(2 * days + 1)
+                for group in combinations(choices, size)
+                if sum(stop[2] for stop in group) <= allowance)
+    return max(feasible, key=lambda group: (
+        sum(stop[1] == interest for stop in group), len(group),
+        -sum(stop[2] for stop in group)))
