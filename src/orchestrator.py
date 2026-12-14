@@ -2,7 +2,10 @@ from .agents import CITIES, budget_agent, route_agent
 
 
 def plan(city, days, people, budget, interest="mixed"):
+    if not isinstance(city, str) or not isinstance(interest, str):
+        raise ValueError("Choose a supported city and interest.")
     city = city.strip().lower()
+    interest = interest.strip().lower()
     if city not in CITIES or interest not in ("mixed", "food", "history", "nature"):
         raise ValueError("Choose a supported city and interest.")
     if any(type(value) is not int for value in (days, people, budget)) or not (
