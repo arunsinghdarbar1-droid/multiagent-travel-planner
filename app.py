@@ -5,13 +5,17 @@ from src.agents import CITIES
 from src.orchestrator import plan
 
 
+def normalize(value):
+    return value.strip().lower()
+
+
 def main():
     parser = argparse.ArgumentParser(description="Offline itinerary and group budget planner")
-    parser.add_argument("city", type=str.lower, choices=CITIES)
+    parser.add_argument("city", type=normalize, choices=CITIES)
     parser.add_argument("--days", type=int, default=2)
     parser.add_argument("--people", type=int, default=1)
     parser.add_argument("--budget", type=int, required=True, help="Group budget in INR")
-    parser.add_argument("--interest", choices=["mixed", "food", "history", "nature"], default="mixed")
+    parser.add_argument("--interest", type=normalize, choices=["mixed", "food", "history", "nature"], default="mixed")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     try:
