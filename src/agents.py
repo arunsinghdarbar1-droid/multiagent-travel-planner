@@ -27,6 +27,17 @@ def budget_agent(days, people):
 def route_agent(city, days, interest, allowance):
     """Maximize preferred stops, then total stops, then minimize fees."""
     from itertools import combinations
+
+    if not isinstance(city, str) or not isinstance(interest, str):
+        raise ValueError("Choose a supported city and interest.")
+    city, interest = city.strip().lower(), interest.strip().lower()
+    if city not in CITIES or interest not in ("mixed", "food", "history", "nature"):
+        raise ValueError("Choose a supported city and interest.")
+    if type(days) is not int or not 1 <= days <= 3:
+        raise ValueError("days must be a whole number from 1 to 3.")
+    if type(allowance) is not int or allowance < 0:
+        raise ValueError("allowance must be a non-negative whole INR amount.")
+
     choices = CITIES[city]
     feasible = (group for size in range(2 * days + 1)
                 for group in combinations(choices, size)
