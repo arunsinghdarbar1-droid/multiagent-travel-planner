@@ -24,6 +24,27 @@ class RouteAgentObjectiveTests(unittest.TestCase):
 
         self.assertEqual(first, second)
 
+    def test_city_and_interest_are_normalized(self):
+        self.assertEqual(
+            route_agent(" Indore ", 1, " HISTORY ", 200),
+            route_agent("indore", 1, "history", 200),
+        )
+
+    def test_invalid_direct_agent_inputs_raise_actionable_value_error(self):
+        invalid = (
+            (None, 1, "mixed", 100),
+            ("unknown", 1, "mixed", 100),
+            ("indore", 1, "unknown", 100),
+            ("indore", True, "mixed", 100),
+            ("indore", 4, "mixed", 100),
+            ("indore", 1, "mixed", -1),
+            ("indore", 1, "mixed", 1.5),
+        )
+        for args in invalid:
+            with self.subTest(args=args):
+                with self.assertRaises(ValueError):
+                    route_agent(*args)
+
 
 if __name__ == "__main__":
     unittest.main()
