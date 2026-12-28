@@ -44,4 +44,4 @@ The budget agent reserves essential spending for 1–12 travellers sharing rooms
 
 These are deterministic rules with sample prices. Check current fees, distances and opening hours separately. Travel to the city is excluded. No external API, LLM or booking service is used.
 
-Tests exercise 144 city, duration, group size and budget combinations, plus preference, shortfall and invalid input cases.
+Additional focused tests cover preference selection, exact budget thresholds, shortfalls, invalid input and CLI normalization.
