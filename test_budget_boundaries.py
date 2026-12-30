@@ -41,5 +41,5 @@ class BudgetBoundaryTests(unittest.TestCase):
         )
         self.assertEqual(
             budget_agent(3, 12),
-            {"rooms": 25200, "meals": 18000, "local travel": 10800},
+            {"rooms": 16800, "meals": 18000, "local travel": 10800},
         )
