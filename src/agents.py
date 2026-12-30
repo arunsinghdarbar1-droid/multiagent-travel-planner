@@ -20,6 +20,11 @@ CITIES = {
 
 
 def budget_agent(days, people):
+    """Estimate essentials for 1–3 days and 1–12 travellers."""
+    if type(days) is not int or not 1 <= days <= 3:
+        raise ValueError("days must be a whole number from 1 to 3.")
+    if type(people) is not int or not 1 <= people <= 12:
+        raise ValueError("people must be a whole number from 1 to 12.")
     return {"rooms": 1400 * ((people + 1) // 2) * (days - 1),
             "meals": 500 * people * days, "local travel": 300 * people * days}
 
